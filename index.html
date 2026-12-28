@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>m.youtube.com</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: "Segoe UI", "Microsoft YaHei", system-ui, sans-serif; }
+  html, body { height: 100%; background: #f7f7f7; }
+
+  /* 顶部状态栏（截图里的时间和图标，可按需删除） */
+  .status-bar {
+    height: 34px; background: #c9c9c9; display: flex; align-items: center;
+    justify-content: space-between; padding: 0 14px; font-size: 14px; color: #222;
+  }
+  .status-left, .status-right { display: flex; align-items: center; gap: 12px; }
+  .status-icon { font-size: 15px; }
+
+  /* 标签栏 */
+  .tab-bar {
+    background: #d8d8d8; padding: 6px 10px 0 10px; display: flex; align-items: center;
+    gap: 8px; height: 44px;
+  }
+  .tab-strip { display: flex; align-items: center; gap: 4px; }
+  .tab {
+    background: #fff; border-radius: 8px 8px 0 0; min-width: 230px; max-width: 280px;
+    height: 36px; display: flex; align-items: center; gap: 8px; padding: 0 10px;
+    font-size: 14px; color: #222; position: relative;
+  }
+  .tab-favicon { width: 16px; height: 16px; border-radius: 50%; background: conic-gradient(#4285f4,#34a853,#fbbc05,#ea4335,#4285f4); flex: none; }
+  .tab-title { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .tab-close { width: 20px; height: 20px; border: none; background: none; font-size: 16px; cursor: pointer; border-radius: 50%; color: #444; }
+  .tab-close:hover { background: rgba(0,0,0,.08); }
+  .new-tab { width: 28px; height: 28px; border: none; background: none; font-size: 20px; cursor: pointer; border-radius: 50%; color: #333; }
+  .new-tab:hover { background: rgba(0,0,0,.08); }
+
+  /* 地址栏行 */
+  .nav-row {
+    background: #d8d8d8; padding: 0 10px 8px 10px; display: flex; align-items: center; gap: 10px;
+  }
+  .nav-btn {
+    width: 36px; height: 36px; border: none; background: none; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; cursor: pointer; color: #333; font-size: 20px;
+  }
+  .nav-btn:hover { background: rgba(0,0,0,.08); }
+  .nav-btn.disabled { color: #999; cursor: default; }
+  .address-bar {
+    flex: 1; height: 38px; background: #fff; border-radius: 19px; display: flex; align-items: center;
+    gap: 10px; padding: 0 16px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.05);
+  }
+  .lock-icon { color: #1a73e8; font-size: 14px; }
+  .address-text { flex: 1; font-size: 16px; color: #111; }
+  .star { font-size: 20px; color: #555; cursor: pointer; background: none; border: none; }
+  .right-actions { display: flex; align-items: center; gap: 6px; }
+  .avatar {
+    width: 36px; height: 36px; border-radius: 50%; background: #2b2b3a; color: #fff;
+    display: flex; align-items: center; justify-content: center; font-size: 14px; flex: none;
+  }
+  .chat-pill {
+    height: 38px; padding: 0 16px; border-radius: 19px; background: #eee; display: flex;
+    align-items: center; gap: 8px; font-size: 15px; color: #222; cursor: pointer;
+  }
+  .chat-logo {
+    width: 22px; height: 22px; border-radius: 50%;
+    background: conic-gradient(from 200deg, #7c3aed, #2563eb, #06b6d4, #f97316, #7c3aed);
+  }
+
+  /* 页面内容 */
+  .content { min-height: calc(100% - 122px); padding: 60px 80px; color: #111; }
+  .error-icon { width: 90px; height: 90px; margin-bottom: 30px; }
+  h1 { font-size: 34px; font-weight: 400; margin-bottom: 28px; }
+  .detail-line { font-size: 17px; margin-bottom: 18px; color: #111; }
+  .sub-title { font-size: 17px; font-weight: 600; margin-bottom: 14px; }
+  .code { margin-top: 26px; color: #888; font-size: 15px; }
+  .retry-btn {
+    margin-top: 70px; background: #0b57d0; color: #fff; border: none; height: 44px; padding: 0 34px;
+    border-radius: 5px; font-size: 16px; cursor: pointer;
+  }
+  .retry-btn:hover { background: #0849b3; }
+  .more-info {
+    position: absolute; bottom: 26px; left: 50%; transform: translateX(-50%);
+    display: flex; align-items: center; gap: 8px; color: #333; font-size: 16px; cursor: pointer;
+  }
+  .caret { font-size: 14px; }
+
+  @media (max-width: 760px) {
+    .content { padding: 40px 24px; }
+    h1 { font-size: 26px; }
+    .chat-pill { padding: 0 12px; }
+    .tab { min-width: 160px; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- 顶部状态栏（截图样式，可删） -->
+  <div class="status-bar">
+    <div class="status-left">
+      <span>9:23</span>
+      <span class="status-icon">🧧</span>
+      <span class="status-icon">🐧</span>
+      <span class="status-icon">🔴</span>
+      <span class="status-icon">⚙️</span>
+      <span class="status-icon">🗂️</span>
+      <span class="status-icon">···</span>
+    </div>
+    <div class="status-right">
+      <span class="status-icon">🔄</span>
+      <span class="status-icon">🎧</span>
+      <span class="status-icon">🌙</span>
+      <span class="status-icon">📳</span>
+      <span class="status-icon">🔋</span>
+    </div>
+  </div>
+
+  <!-- 标签栏 -->
+  <div class="tab-bar">
+    <div class="tab-strip">
+      <div class="tab">
+        <span class="tab-favicon"></span>
+        <span class="tab-title">play.google.com</span>
+        <button class="tab-close" title="关闭标签">×</button>
+      </div>
+      <button class="new-tab" title="新建标签页">+</button>
+    </div>
+  </div>
+
+  <!-- 地址栏行 -->
+  <div class="nav-row">
+    <button class="nav-btn disabled" title="后退">‹</button>
+    <button class="nav-btn disabled" title="前进">›</button>
+    <button class="nav-btn" title="主页">⌂</button>
+    <div class="address-bar">
+      <span class="lock-icon">ⓘ</span>
+      <span class="address-text">play.google.com</span>
+      <button class="star" title="收藏">☆</button>
+    </div>
+    <div class="right-actions">
+      <button class="nav-btn" title="刷新">⟳</button>
+      <button class="nav-btn" title="标签页">▢</button>
+      <button class="nav-btn" title="设置和更多">☰</button>
+      <div class="avatar" title="Microsoft 账户">🎧</div>
+      <div class="chat-pill"><span class="chat-logo"></span>聊天</div>
+    </div>
+  </div>
+
+  <!-- 报错页面 -->
+  <div class="content">
+    <svg class="error-icon" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M25 38 C20 28 30 18 42 20 C48 12 64 14 68 24 C80 24 86 36 78 44 C72 50 62 48 56 46 L40 46 C32 46 26 43 25 38Z" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="30" cy="60" r="4" fill="#111"/>
+      <circle cx="38" cy="70" r="4" fill="#111"/>
+      <circle cx="22" cy="78" r="4" fill="#111"/>
+    </svg>
+
+    <h1>嗯… 无法访问此页面</h1>
+    <div class="detail-line">已重置连接。</div>
+    <div class="sub-title">请尝试：</div>
+    <div class="detail-line">检查连接</div>
+    <div class="code">ERR_CONNECTION_RESET</div>
+
+    <button class="retry-btn" onclick="location.reload()">刷新</button>
+
+    <div class="more-info">
+      <span class="caret">⌄</span>
+      <span>详细信息</span>
+    </div>
+  </div>
+
+</body>
+</html>
